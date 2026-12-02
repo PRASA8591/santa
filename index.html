@@ -5,7 +5,7 @@
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>🎄 Secret Santa - Christmas Gift Matcher</title>
     <script src="https://cdn.jsdelivr.net/npm/canvas-confetti@1.6.0/dist/confetti.browser.min.js"></script>
-    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Mountains+of+Christmas:wght@700&family=Noto+Sans+Sinhala:wght@400;600;700&family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
     
     <style>
         :root {
@@ -14,15 +14,15 @@
             --secondary: #2b9348;
             --gold: #ffd166;
             --bg-gradient: radial-gradient(circle at top, #1b3b2b 0%, #2b0912 55%, #0d0408 100%);
-            --glass: rgba(25, 12, 18, 0.68);
-            --glass-border: rgba(255, 209, 102, 0.28);
+            --glass: rgba(25, 12, 18, 0.72);
+            --glass-border: rgba(255, 209, 102, 0.3);
         }
 
         * {
             box-sizing: border-box;
             margin: 0;
             padding: 0;
-            font-family: 'Poppins', sans-serif;
+            font-family: 'Poppins', 'Noto Sans Sinhala', sans-serif;
         }
 
         body {
@@ -129,7 +129,7 @@
         .top-bar-btn {
             position: fixed;
             top: 18px;
-            background: rgba(0, 0, 0, 0.55);
+            background: rgba(0, 0, 0, 0.58);
             backdrop-filter: blur(8px);
             border: 1px solid rgba(255, 209, 102, 0.35);
             color: #ffd166;
@@ -158,11 +158,11 @@
             -webkit-backdrop-filter: blur(18px);
             border: 1.5px solid var(--glass-border);
             border-radius: 28px;
-            padding: 35px 25px;
+            padding: 32px 24px;
             width: 100%;
             max-width: 450px;
             text-align: center;
-            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.7), inset 0 0 20px rgba(255, 209, 102, 0.08);
+            box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), inset 0 0 20px rgba(255, 209, 102, 0.08);
             z-index: 10;
             position: relative;
         }
@@ -181,7 +181,7 @@
         }
 
         .header-icon {
-            font-size: 54px;
+            font-size: 52px;
             margin-bottom: 4px;
             animation: bounce 2.2s infinite;
         }
@@ -205,7 +205,7 @@
         p.subtitle {
             font-size: 13px;
             color: #e2e2e2;
-            margin-bottom: 12px;
+            margin-bottom: 10px;
         }
 
         .event-date-pill {
@@ -217,19 +217,40 @@
             border-radius: 20px;
             font-size: 12px;
             font-weight: 600;
-            margin-bottom: 20px;
+            margin-bottom: 14px;
+        }
+
+        .how-to-link-btn {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            background: rgba(255, 255, 255, 0.1);
+            border: 1px solid rgba(255, 255, 255, 0.22);
+            color: #fff;
+            padding: 7px 14px;
+            border-radius: 20px;
+            font-size: 12px;
+            cursor: pointer;
+            margin-bottom: 18px;
+            transition: 0.2s;
+        }
+
+        .how-to-link-btn:hover {
+            background: rgba(255, 209, 102, 0.18);
+            border-color: var(--gold);
+            color: var(--gold);
         }
 
         /* Inputs */
         .input-group {
             position: relative;
-            margin-bottom: 20px;
+            margin-bottom: 14px;
             text-align: left;
         }
 
-        input[type="text"], input[type="date"] {
+        input[type="text"], input[type="password"], input[type="date"] {
             width: 100%;
-            padding: 14px 16px;
+            padding: 13px 16px;
             border-radius: 14px;
             border: 1px solid rgba(255, 255, 255, 0.25);
             background: rgba(0, 0, 0, 0.45);
@@ -249,6 +270,29 @@
             box-shadow: 0 0 15px rgba(255, 209, 102, 0.35);
         }
 
+        .status-alert {
+            margin-bottom: 14px;
+            padding: 10px 12px;
+            border-radius: 12px;
+            font-size: 12px;
+            text-align: left;
+            display: none;
+        }
+
+        .status-alert.found-lock {
+            display: block;
+            background: rgba(217, 4, 41, 0.22);
+            border: 1px solid rgba(255, 77, 109, 0.55);
+            color: #ffb3c1;
+        }
+
+        .status-alert.error-msg {
+            display: block;
+            background: rgba(217, 4, 41, 0.18);
+            border: 1px solid rgba(255, 77, 109, 0.45);
+            color: #ffccd5;
+        }
+
         .autocomplete-list {
             position: absolute;
             top: 106%;
@@ -265,12 +309,13 @@
         }
 
         .autocomplete-item {
-            padding: 12px 16px;
+            padding: 11px 15px;
             cursor: pointer;
             border-bottom: 1px solid rgba(255,255,255,0.08);
-            font-size: 14px;
+            font-size: 13px;
             display: flex;
             align-items: center;
+            justify-content: space-between;
             gap: 8px;
             transition: 0.2s;
         }
@@ -279,18 +324,26 @@
             background: var(--primary);
         }
 
+        .mini-lock-tag {
+            font-size: 10px;
+            background: rgba(255, 255, 255, 0.14);
+            color: #ffd166;
+            padding: 2px 7px;
+            border-radius: 8px;
+        }
+
         /* Buttons */
         .btn {
             width: 100%;
-            padding: 15px;
+            padding: 14px;
             border: none;
             border-radius: 14px;
-            font-size: 15px;
+            font-size: 14px;
             font-weight: 600;
             cursor: pointer;
             transition: all 0.3s ease;
             text-transform: uppercase;
-            letter-spacing: 1px;
+            letter-spacing: 0.8px;
         }
 
         .btn-primary {
@@ -418,7 +471,7 @@
             border: 1px solid rgba(255, 255, 255, 0.12);
             border-radius: 14px;
             padding: 12px;
-            margin-bottom: 14px;
+            margin-bottom: 12px;
             text-align: left;
         }
 
@@ -431,9 +484,9 @@
         }
 
         .admin-list {
-            max-height: 185px;
+            max-height: 175px;
             overflow-y: auto;
-            margin: 10px 0 14px;
+            margin: 10px 0 12px;
             text-align: left;
             background: rgba(0, 0, 0, 0.4);
             border-radius: 14px;
@@ -479,6 +532,85 @@
             font-size: 11px;
             color: #74c69d;
             margin-top: 14px;
+        }
+
+        /* How To Use Modal */
+        .modal-backdrop {
+            position: fixed;
+            inset: 0;
+            background: rgba(0, 0, 0, 0.78);
+            backdrop-filter: blur(6px);
+            display: none;
+            align-items: center;
+            justify-content: center;
+            padding: 18px;
+            z-index: 60;
+        }
+
+        .modal-backdrop.open {
+            display: flex;
+        }
+
+        .modal-card {
+            background: #1b0a10;
+            border: 1.5px solid var(--gold);
+            border-radius: 22px;
+            width: 100%;
+            max-width: 480px;
+            max-height: 85vh;
+            overflow-y: auto;
+            padding: 24px 20px;
+            text-align: left;
+            box-shadow: 0 20px 50px rgba(0, 0, 0, 0.85);
+        }
+
+        .modal-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 14px;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+            padding-bottom: 10px;
+        }
+
+        .modal-header h2 {
+            font-size: 18px;
+            color: var(--gold);
+        }
+
+        .modal-close-x {
+            background: rgba(255, 255, 255, 0.12);
+            border: none;
+            color: #fff;
+            width: 30px;
+            height: 30px;
+            border-radius: 50%;
+            cursor: pointer;
+            font-size: 14px;
+        }
+
+        .guide-block {
+            background: rgba(255, 255, 255, 0.05);
+            border-radius: 14px;
+            padding: 14px;
+            margin-bottom: 14px;
+        }
+
+        .guide-block h3 {
+            font-size: 14px;
+            color: #ffd166;
+            margin-bottom: 8px;
+        }
+
+        .guide-list {
+            padding-left: 18px;
+            font-size: 12.5px;
+            line-height: 1.65;
+            color: #f1f5f9;
+        }
+
+        .guide-list li {
+            margin-bottom: 6px;
         }
 
         @media (max-width: 480px) {
@@ -542,12 +674,21 @@
         <p class="subtitle">✨ Find out who you're gifting this Christmas! ✨</p>
         <div class="event-date-pill" id="event-date-badge">📅 Event Date: Loading...</div>
 
-        <!-- STEP 1: Select Name -->
+        <!-- STEP 1: Select Name & Enter Password -->
         <div id="step-1" class="step active">
+            <button type="button" class="how-to-link-btn" id="how-to-use-btn">📖 How to Use / භාවිතා කරන විදිහ</button>
+
             <div class="input-group">
-                <input type="text" id="name-input" placeholder="🔍 Type your name..." autocomplete="off">
+                <input type="text" id="name-input" placeholder="🔍 Type & select your name..." autocomplete="off">
                 <div id="autocomplete-list" class="autocomplete-list"></div>
             </div>
+
+            <div class="input-group" id="password-group" style="display: none;">
+                <input type="password" id="user-password-input" placeholder="🔒 Enter your password..." autocomplete="off">
+            </div>
+
+            <div id="user-status-alert" class="status-alert"></div>
+
             <button id="next-btn" class="btn btn-primary" disabled>Next ➔</button>
             <div class="db-status" id="db-status">⏳ Connecting to Santa's Cloud...</div>
         </div>
@@ -604,16 +745,54 @@
                 </div>
             </div>
 
-            <!-- Add Member to `users` collection -->
-            <div class="flex-row">
-                <input type="text" id="new-member-name" placeholder="Enter member name..." style="padding: 11px;">
-                <button id="add-member-btn" class="btn btn-primary" style="width: auto; padding: 11px 18px;">Add</button>
+            <!-- Add Member (Name + Password) -->
+            <div class="admin-section-box">
+                <span class="admin-label">➕ Add Member & Password</span>
+                <div class="flex-row" style="margin-bottom: 8px;">
+                    <input type="text" id="new-member-name" placeholder="Member name..." style="padding: 10px;">
+                    <input type="password" id="new-member-password" placeholder="Password..." style="padding: 10px; max-width: 135px;">
+                </div>
+                <button id="add-member-btn" class="btn btn-primary" style="padding: 10px; font-size: 13px;">Add Member</button>
             </div>
 
             <div class="admin-list" id="admin-member-list"></div>
 
             <button id="reset-matches-btn" class="btn btn-secondary" style="background: #9b001c; margin-top: 2px;">🔄 Reset Selections</button>
             <button id="close-admin-btn" class="btn btn-secondary">← Back to App</button>
+        </div>
+    </div>
+
+    <!-- How To Use Modal (Sinhala + English) -->
+    <div class="modal-backdrop" id="how-to-modal">
+        <div class="modal-card">
+            <div class="modal-header">
+                <h2>📖 How to Use / භාවිතා කරන විදිහ</h2>
+                <button class="modal-close-x" id="close-how-to-btn">✕</button>
+            </div>
+
+            <div class="guide-block">
+                <h3>සිංහලෙන්</h3>
+                <ol class="guide-list">
+                    <li><strong>නම තෝරන්න:</strong> පළමු කොටුවේ ඔබේ නම ටයිප් කර පහළින් පෙන්වන ලැයිස්තුවෙන් ඔබේ නම ක්ලික් කරන්න.</li>
+                    <li><strong>Already Found පරීක්ෂාව:</strong> ඔබ දැනටමත් ඔබේ match එක බලා ඇත්නම්, නම තෝරද්දීම <em>Already Found</em> ලෙස පෙන්වන අතර නැවත ඉදිරියට යා නොහැක.</li>
+                    <li><strong>Password ඇතුළත් කරන්න:</strong> තවමත් බලා නැති නම්, ඔබට ලබා දී ඇති Password එක නිවැරදිව ඇතුළත් කර <strong>Next</strong> ඔබන්න.</li>
+                    <li><strong>Find My Match:</strong> <strong>Find My Match</strong> බට්න් එක ක්ලික් කළ පසු, පොඩි loading animation එකකින් අනතුරුව ඔබ තෑග්ග ලබා දිය යුතු පුද්ගලයාගේ නම පෙන්වයි.</li>
+                    <li><strong>රහස රකින්න:</strong> තෑගි හුවමාරු කරන දිනය එනතුරු ඔබට ලැබුණු නම රහසක් ලෙස තබා ගන්න. ඉහළ වම්පස බට්න් එකෙන් music mute/unmute කළ හැක.</li>
+                </ol>
+            </div>
+
+            <div class="guide-block">
+                <h3>In English</h3>
+                <ol class="guide-list">
+                    <li><strong>Select Your Name:</strong> Type your name in the input box and click your name from the suggestions list.</li>
+                    <li><strong>One-Time Check (Already Found):</strong> If you have already checked your match, it will show <em>Already Found</em> and prevent another attempt.</li>
+                    <li><strong>Enter Password:</strong> If you haven't checked yet, enter your assigned password and tap <strong>Next</strong>.</li>
+                    <li><strong>Find My Match:</strong> Tap <strong>Find My Match</strong> and wait briefly for the animation to reveal who you are gifting.</li>
+                    <li><strong>Keep It Secret:</strong> Keep your match a secret until the event date, and use the top-left button anytime to mute or unmute the music.</li>
+                </ol>
+            </div>
+
+            <button class="btn btn-primary" id="got-it-btn" style="padding: 12px; font-size: 13px;">Got It! / තේරුණා</button>
         </div>
     </div>
 
@@ -644,6 +823,8 @@
             appId: "1:274315972578:web:5e8b4fc62cc011bfe1f3bb"
         };
 
+        const ADMIN_PIN = "8591";
+
         const app = initializeApp(firebaseConfig);
         const db = getFirestore(app);
 
@@ -659,9 +840,7 @@
 
         function tryPlayAudio() {
             if (isMuted) return;
-            xmasAudio.play().catch(() => {
-                // Browser may require user interaction before autoplay
-            });
+            xmasAudio.play().catch(() => {});
         }
 
         window.addEventListener("load", tryPlayAudio);
@@ -688,6 +867,9 @@
 
         // DOM Elements
         const nameInput = document.getElementById('name-input');
+        const passwordGroup = document.getElementById('password-group');
+        const userPasswordInput = document.getElementById('user-password-input');
+        const userStatusAlert = document.getElementById('user-status-alert');
         const autocompleteList = document.getElementById('autocomplete-list');
         const nextBtn = document.getElementById('next-btn');
         const findBtn = document.getElementById('find-btn');
@@ -701,11 +883,25 @@
         const eventDateBadge = document.getElementById('event-date-badge');
         const endEventDate = document.getElementById('end-event-date');
 
+        // How To Use Modal Elements
+        const howToModal = document.getElementById('how-to-modal');
+        const howToUseBtn = document.getElementById('how-to-use-btn');
+        const closeHowToBtn = document.getElementById('close-how-to-btn');
+        const gotItBtn = document.getElementById('got-it-btn');
+
+        howToUseBtn.addEventListener('click', () => howToModal.classList.add('open'));
+        closeHowToBtn.addEventListener('click', () => howToModal.classList.remove('open'));
+        gotItBtn.addEventListener('click', () => howToModal.classList.remove('open'));
+        howToModal.addEventListener('click', (e) => {
+            if (e.target === howToModal) howToModal.classList.remove('open');
+        });
+
         // Admin Elements
         const openAdminBtn = document.getElementById('open-admin-btn');
         const closeAdminBtn = document.getElementById('close-admin-btn');
         const addMemberBtn = document.getElementById('add-member-btn');
-        const newMemberInput = document.getElementById('new-member-name');
+        const newMemberNameInput = document.getElementById('new-member-name');
+        const newMemberPasswordInput = document.getElementById('new-member-password');
         const adminMemberList = document.getElementById('admin-member-list');
         const resetMatchesBtn = document.getElementById('reset-matches-btn');
         const adminEventDateInput = document.getElementById('admin-event-date');
@@ -749,6 +945,13 @@
                 ...docSnap.data()
             }));
             dbStatus.innerHTML = `🟢 Connected (${usersList.length} users ready)`;
+            if (selectedUser) {
+                const updated = usersList.find(u => u.id === selectedUser.id);
+                if (updated) {
+                    selectedUser = updated;
+                    evaluateSelectedUserState();
+                }
+            }
             renderAdminList();
         }, (error) => {
             console.error("Firestore Error:", error);
@@ -762,9 +965,65 @@
                 id: docSnap.id,
                 ...docSnap.data()
             }));
+            if (selectedUser) {
+                evaluateSelectedUserState();
+            }
         });
 
-        // Clear all documents in `selected` collection
+        function isUserAlreadyFound(user) {
+            if (!user) return false;
+            const inSelected = selectedRecords.some(s => s.giverId === user.id);
+            return Boolean(user.alreadyFound || user.hasChecked || inSelected);
+        }
+
+        function setAlert(type, message) {
+            userStatusAlert.className = "status-alert";
+            if (!type || !message) {
+                userStatusAlert.style.display = "none";
+                userStatusAlert.textContent = "";
+                return;
+            }
+            userStatusAlert.classList.add(type);
+            userStatusAlert.textContent = message;
+            userStatusAlert.style.display = "block";
+        }
+
+        function evaluateSelectedUserState() {
+            if (!selectedUser) {
+                passwordGroup.style.display = "none";
+                userPasswordInput.value = "";
+                nextBtn.disabled = true;
+                setAlert(null, "");
+                return;
+            }
+
+            if (isUserAlreadyFound(selectedUser)) {
+                passwordGroup.style.display = "none";
+                userPasswordInput.value = "";
+                nextBtn.disabled = true;
+                setAlert("found-lock", "🔒 Already Found: Your Secret Santa match has already been revealed. Multiple attempts are not allowed.");
+                return;
+            }
+
+            passwordGroup.style.display = "block";
+            const enteredPass = userPasswordInput.value;
+            const expectedPass = String(selectedUser.password || "1234");
+
+            if (!enteredPass) {
+                nextBtn.disabled = true;
+                setAlert(null, "");
+                return;
+            }
+
+            if (enteredPass === expectedPass) {
+                nextBtn.disabled = false;
+                setAlert(null, "");
+            } else {
+                nextBtn.disabled = true;
+                setAlert("error-msg", "❌ Incorrect password for this user.");
+            }
+        }
+
         async function clearSelectedCollection() {
             const snap = await getDocs(selectedCol);
             if (snap.empty) return;
@@ -778,7 +1037,8 @@
             const val = this.value.trim().toLowerCase();
             autocompleteList.innerHTML = '';
             selectedUser = null;
-            nextBtn.disabled = true;
+            userPasswordInput.value = '';
+            evaluateSelectedUserState();
 
             if (!val) {
                 autocompleteList.style.display = 'none';
@@ -790,14 +1050,22 @@
             if (matches.length > 0) {
                 autocompleteList.style.display = 'block';
                 matches.forEach(person => {
+                    const already = isUserAlreadyFound(person);
                     const div = document.createElement('div');
                     div.className = 'autocomplete-item';
-                    div.innerHTML = `<span>🎄</span> <span>${person.name}</span>`;
+                    div.innerHTML = `
+                        <span>🎄 ${person.name}</span>
+                        ${already ? '<span class="mini-lock-tag">Already Found</span>' : ''}
+                    `;
                     div.addEventListener('click', () => {
                         nameInput.value = person.name;
                         selectedUser = person;
+                        userPasswordInput.value = '';
                         autocompleteList.style.display = 'none';
-                        nextBtn.disabled = false;
+                        evaluateSelectedUserState();
+                        if (!already) {
+                            userPasswordInput.focus();
+                        }
                     });
                     autocompleteList.appendChild(div);
                 });
@@ -806,14 +1074,22 @@
             }
         });
 
+        userPasswordInput.addEventListener('input', evaluateSelectedUserState);
+
         document.addEventListener('click', (e) => {
-            if (e.target !== nameInput) {
+            if (e.target !== nameInput && !autocompleteList.contains(e.target)) {
                 autocompleteList.style.display = 'none';
             }
         });
 
         nextBtn.addEventListener('click', () => {
-            if (!selectedUser) return;
+            if (!selectedUser || isUserAlreadyFound(selectedUser)) return;
+            const enteredPass = userPasswordInput.value;
+            const expectedPass = String(selectedUser.password || "1234");
+            if (enteredPass !== expectedPass) {
+                setAlert("error-msg", "❌ Incorrect password!");
+                return;
+            }
             selectedUserDisplay.textContent = selectedUser.name;
             showStep('step-2');
         });
@@ -822,21 +1098,20 @@
 
         function resetToStart() {
             nameInput.value = '';
+            userPasswordInput.value = '';
             selectedUser = null;
-            nextBtn.disabled = true;
+            evaluateSelectedUserState();
             showStep('step-1');
         }
 
         continueEndBtn.addEventListener('click', () => showStep('step-end'));
         finishBtn.addEventListener('click', resetToStart);
 
-        // Random selection on click -> saves to `selected` collection
+        // Random selection on click -> saves to `selected` collection & locks user
         async function selectRandomReceiverForUser(giver) {
-            // Refresh latest `selected` docs
             const latestSnap = await getDocs(selectedCol);
             const currentSelected = latestSnap.docs.map(d => ({ id: d.id, ...d.data() }));
 
-            // If this user already selected someone, return that receiver
             const existingForGiver = currentSelected.find(item => item.giverId === giver.id);
             if (existingForGiver) {
                 return existingForGiver.receiverName;
@@ -847,13 +1122,9 @@
                 return null;
             }
 
-            // IDs already picked as a receiver
             const alreadyTakenReceiverIds = new Set(currentSelected.map(item => item.receiverId));
-
-            // Eligible pool: not self and not already received
             let pool = usersList.filter(u => u.id !== giver.id && !alreadyTakenReceiverIds.has(u.id));
 
-            // Fallback if last remaining person only has themselves left in pool
             if (pool.length === 0) {
                 pool = usersList.filter(u => u.id !== giver.id);
             }
@@ -871,7 +1142,10 @@
                 selectedAt: new Date().toISOString()
             });
 
-            await updateDoc(doc(db, "users", giver.id), { hasChecked: true });
+            await updateDoc(doc(db, "users", giver.id), {
+                alreadyFound: true,
+                hasChecked: true
+            });
 
             return chosenReceiver.name;
         }
@@ -879,8 +1153,13 @@
         // Find Button Flow
         findBtn.addEventListener('click', async () => {
             if (!selectedUser) return;
-            findBtn.disabled = true;
+            if (isUserAlreadyFound(selectedUser)) {
+                showStep('step-1');
+                evaluateSelectedUserState();
+                return;
+            }
 
+            findBtn.disabled = true;
             const receiverName = await selectRandomReceiverForUser(selectedUser);
             findBtn.disabled = false;
 
@@ -913,10 +1192,10 @@
             }, 2800);
         });
 
-        // Admin Panel
+        // Admin Panel (PIN: 8591, never displayed in UI or prompt)
         openAdminBtn.addEventListener('click', () => {
-            const pass = prompt("Enter Admin PIN (Default: 1234):");
-            if (pass === "1234") {
+            const pass = prompt("Enter Admin PIN:");
+            if (pass === ADMIN_PIN) {
                 adminEventDateInput.value = currentEventDate;
                 showStep('step-admin');
             } else if (pass !== null) {
@@ -943,8 +1222,17 @@
         });
 
         addMemberBtn.addEventListener('click', async () => {
-            const name = newMemberInput.value.trim();
-            if (!name) return;
+            const name = newMemberNameInput.value.trim();
+            const pass = newMemberPasswordInput.value.trim();
+
+            if (!name) {
+                alert("Please enter a member name!");
+                return;
+            }
+            if (!pass) {
+                alert("Please enter a password for this member!");
+                return;
+            }
 
             if (usersList.some(u => u.name.toLowerCase() === name.toLowerCase())) {
                 alert("This name is already in `users`!");
@@ -955,9 +1243,12 @@
             try {
                 await addDoc(usersCol, {
                     name: name,
+                    password: pass,
+                    alreadyFound: false,
                     hasChecked: false
                 });
-                newMemberInput.value = '';
+                newMemberNameInput.value = '';
+                newMemberPasswordInput.value = '';
             } catch (e) {
                 alert("Error saving to Firebase: " + e.message);
             }
@@ -969,7 +1260,7 @@
                 await deleteDoc(doc(db, "users", id));
                 const resetPromises = usersList
                     .filter(u => u.id !== id)
-                    .map(u => updateDoc(doc(db, "users", u.id), { hasChecked: false }));
+                    .map(u => updateDoc(doc(db, "users", u.id), { alreadyFound: false, hasChecked: false }));
                 await Promise.all(resetPromises);
                 await clearSelectedCollection();
             } catch (e) {
@@ -978,9 +1269,9 @@
         };
 
         resetMatchesBtn.addEventListener('click', async () => {
-            if (confirm("Reset all selections? Everyone will draw again.")) {
+            if (confirm("Reset all selections? Everyone will be able to draw again.")) {
                 const resetPromises = usersList.map(u =>
-                    updateDoc(doc(db, "users", u.id), { hasChecked: false })
+                    updateDoc(doc(db, "users", u.id), { alreadyFound: false, hasChecked: false })
                 );
                 await Promise.all(resetPromises);
                 await clearSelectedCollection();
@@ -995,12 +1286,14 @@
                 return;
             }
             usersList.forEach(u => {
+                const found = isUserAlreadyFound(u);
                 const item = document.createElement('div');
                 item.className = 'admin-list-item';
                 item.innerHTML = `
                     <div>
                         <span>${u.name}</span>
-                        <span class="badge ${u.hasChecked ? '' : 'pending'}">${u.hasChecked ? 'Selected' : 'Pending'}</span>
+                        <span style="font-size:11px; color:#aaa; margin-left:6px;">(••••)</span>
+                        <span class="badge ${found ? '' : 'pending'}">${found ? 'Already Found' : 'Pending'}</span>
                     </div>
                     <button class="delete-btn" onclick="deleteMember('${u.id}')">✕</button>
                 `;
