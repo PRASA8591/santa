@@ -383,13 +383,26 @@
         .btn-secondary {
             background: rgba(255, 255, 255, 0.12);
             color: #fff;
-            margin-top: 12px;
+            margin-top: 10px;
             font-size: 13px;
             padding: 11px;
         }
 
         .btn-secondary:hover {
             background: rgba(255, 255, 255, 0.2);
+        }
+
+        .btn-download {
+            background: linear-gradient(45deg, #1b4332, #2d6a4f);
+            border: 1px solid rgba(116, 198, 157, 0.45);
+            color: #d8f3dc;
+            margin-top: 8px;
+            font-size: 12.5px;
+            padding: 11px;
+        }
+
+        .btn-download:hover {
+            background: linear-gradient(45deg, #2d6a4f, #40916c);
         }
 
         /* Steps */
@@ -483,6 +496,12 @@
             margin-bottom: 6px;
         }
 
+        .admin-hint {
+            font-size: 11px;
+            color: #cbd5e1;
+            margin-bottom: 8px;
+        }
+
         .admin-list {
             max-height: 175px;
             overflow-y: auto;
@@ -556,7 +575,7 @@
             border: 1.5px solid var(--gold);
             border-radius: 22px;
             width: 100%;
-            max-width: 480px;
+            max-width: 490px;
             max-height: 85vh;
             overflow-y: auto;
             padding: 24px 20px;
@@ -611,6 +630,18 @@
 
         .guide-list li {
             margin-bottom: 6px;
+        }
+
+        .budget-highlight-box {
+            margin-top: 10px;
+            padding: 11px 13px;
+            border-radius: 12px;
+            background: rgba(255, 209, 102, 0.16);
+            border: 1.5px solid var(--gold);
+            color: #fff3b0;
+            font-size: 12.5px;
+            font-weight: 700;
+            line-height: 1.55;
         }
 
         @media (max-width: 480px) {
@@ -725,7 +756,7 @@
             <div class="end-card">
                 <div class="end-title">Merry Christmas & Happy Holidays!</div>
                 <p class="end-quote">
-                    May this festive season bring joy, laughter, and warm moments to our team. Get a thoughtful little surprise ready and keep the mystery alive! 🎅❤️
+                    May this festive season bring joy, laughter, and warm moments to our team. Get a thoughtful little surprise ready and bring it on the event day! 🎅❤️
                 </p>
                 <div class="end-date-note" id="end-event-date">📅 Gift Exchange Date: Not set yet</div>
             </div>
@@ -745,19 +776,20 @@
                 </div>
             </div>
 
-            <!-- Add Member (Name + Password) -->
+            <!-- Add Member (Auto Password Generated) -->
             <div class="admin-section-box">
-                <span class="admin-label">➕ Add Member & Password</span>
-                <div class="flex-row" style="margin-bottom: 8px;">
-                    <input type="text" id="new-member-name" placeholder="Member name..." style="padding: 10px;">
-                    <input type="password" id="new-member-password" placeholder="Password..." style="padding: 10px; max-width: 135px;">
+                <span class="admin-label">➕ Add Member (Auto Password)</span>
+                <p class="admin-hint">Format: Capitalized first letter + lowercase rest + @ + 3 digits (e.g. Punsara@482)</p>
+                <div class="flex-row">
+                    <input type="text" id="new-member-name" placeholder="Enter member name..." style="padding: 10px;">
+                    <button id="add-member-btn" class="btn btn-primary" style="width: auto; padding: 10px 16px; font-size: 12px;">Add</button>
                 </div>
-                <button id="add-member-btn" class="btn btn-primary" style="padding: 10px; font-size: 13px;">Add Member</button>
             </div>
 
             <div class="admin-list" id="admin-member-list"></div>
 
-            <button id="reset-matches-btn" class="btn btn-secondary" style="background: #9b001c; margin-top: 2px;">🔄 Reset Selections</button>
+            <button id="download-users-btn" class="btn btn-download">📥 Download Users & Passwords</button>
+            <button id="reset-matches-btn" class="btn btn-secondary" style="background: #9b001c; margin-top: 8px;">🔄 Reset Selections</button>
             <button id="close-admin-btn" class="btn btn-secondary">← Back to App</button>
         </div>
     </div>
@@ -777,19 +809,25 @@
                     <li><strong>Already Found පරීක්ෂාව:</strong> ඔබ දැනටමත් ඔබේ match එක බලා ඇත්නම්, නම තෝරද්දීම <em>Already Found</em> ලෙස පෙන්වන අතර නැවත ඉදිරියට යා නොහැක.</li>
                     <li><strong>Password ඇතුළත් කරන්න:</strong> තවමත් බලා නැති නම්, ඔබට ලබා දී ඇති Password එක නිවැරදිව ඇතුළත් කර <strong>Next</strong> ඔබන්න.</li>
                     <li><strong>Find My Match:</strong> <strong>Find My Match</strong> බට්න් එක ක්ලික් කළ පසු, පොඩි loading animation එකකින් අනතුරුව ඔබ තෑග්ග ලබා දිය යුතු පුද්ගලයාගේ නම පෙන්වයි.</li>
-                    <li><strong>රහස රකින්න:</strong> තෑගි හුවමාරු කරන දිනය එනතුරු ඔබට ලැබුණු නම රහසක් ලෙස තබා ගන්න. ඉහළ වම්පස බට්න් එකෙන් music mute/unmute කළ හැක.</li>
+                    <li><strong>තෑගි ලෑස්ති කර ගෙන එන්න:</strong> නියමිත Event දිනය වන විට තෑගි ටික කල්තියා ලෑස්ති කරගෙන, <strong>එම දිනයට අනිවාර්යයෙන්ම රැගෙන එන්න</strong>. ඉහළ වම්පස බට්න් එකෙන් music mute/unmute කළ හැක.</li>
                 </ol>
+                <div class="budget-highlight-box">
+                    🎁 වැදගත්: මේකට ලොකු ගණන් වල තෑගි ඕනි නෑ! සරල, ආදරණීය පොඩි තෑග්ගක් වුණත් හොඳටම ඇති.
+                </div>
             </div>
 
             <div class="guide-block">
                 <h3>In English</h3>
                 <ol class="guide-list">
-                    <li><strong>Select Your Name:</strong> Type your name in the input box and click your name from the suggestions list.</li>
-                    <li><strong>One-Time Check (Already Found):</strong> If you have already checked your match, it will show <em>Already Found</em> and prevent another attempt.</li>
-                    <li><strong>Enter Password:</strong> If you haven't checked yet, enter your assigned password and tap <strong>Next</strong>.</li>
+                    <li><strong>Select Your Name:</strong> Type your name in the box and click your name from the dropdown suggestions.</li>
+                    <li><strong>One-Time Check (Already Found):</strong> If you have already checked your match, it will show <em>Already Found</em> and block another try.</li>
+                    <li><strong>Enter Password:</strong> If you haven't checked yet, enter your password and tap <strong>Next</strong>.</li>
                     <li><strong>Find My Match:</strong> Tap <strong>Find My Match</strong> and wait briefly for the animation to reveal who you are gifting.</li>
-                    <li><strong>Keep It Secret:</strong> Keep your match a secret until the event date, and use the top-left button anytime to mute or unmute the music.</li>
+                    <li><strong>Prepare & Bring Your Gift:</strong> Have your gift ready ahead of the event date and <strong>make sure to bring it on that day</strong>. Use the top-left button anytime to mute/unmute music.</li>
                 </ol>
+                <div class="budget-highlight-box">
+                    🎁 IMPORTANT: Expensive gifts are NOT required! A thoughtful, simple little gift is more than enough.
+                </div>
             </div>
 
             <button class="btn btn-primary" id="got-it-btn" style="padding: 12px; font-size: 13px;">Got It! / තේරුණා</button>
@@ -832,6 +870,16 @@
         const usersCol = collection(db, "users");
         const selectedCol = collection(db, "selected");
         const eventSettingsDocRef = doc(db, "event_settings", "event_config");
+
+        // Auto Password Generator: First letter capital + rest lowercase + @ + 3 digits
+        function generateUserPassword(rawName) {
+            const cleanFirstWord = rawName.trim().split(/\s+/)[0].replace(/[^a-zA-Z]/g, "");
+            const basePart = cleanFirstWord
+                ? cleanFirstWord.charAt(0).toUpperCase() + cleanFirstWord.slice(1).toLowerCase()
+                : "Santa";
+            const threeDigits = Math.floor(100 + Math.random() * 900);
+            return `${basePart}@${threeDigits}`;
+        }
 
         // MP3 Audio Control
         const xmasAudio = document.getElementById("xmas-audio");
@@ -901,8 +949,8 @@
         const closeAdminBtn = document.getElementById('close-admin-btn');
         const addMemberBtn = document.getElementById('add-member-btn');
         const newMemberNameInput = document.getElementById('new-member-name');
-        const newMemberPasswordInput = document.getElementById('new-member-password');
         const adminMemberList = document.getElementById('admin-member-list');
+        const downloadUsersBtn = document.getElementById('download-users-btn');
         const resetMatchesBtn = document.getElementById('reset-matches-btn');
         const adminEventDateInput = document.getElementById('admin-event-date');
         const saveDateBtn = document.getElementById('save-date-btn');
@@ -933,7 +981,7 @@
             }
             eventDateBadge.textContent = formatEventDate(currentEventDate);
             endEventDate.textContent = currentEventDate
-                ? `${formatEventDate(currentEventDate)} — Don't forget your gift! 🎁`
+                ? `${formatEventDate(currentEventDate)} — Have your gift ready & bring it on that day! 🎁`
                 : "📅 Gift Exchange Date will be shared by Admin soon!";
         });
 
@@ -1007,7 +1055,7 @@
 
             passwordGroup.style.display = "block";
             const enteredPass = userPasswordInput.value;
-            const expectedPass = String(selectedUser.password || "1234");
+            const expectedPass = String(selectedUser.password || "");
 
             if (!enteredPass) {
                 nextBtn.disabled = true;
@@ -1085,7 +1133,7 @@
         nextBtn.addEventListener('click', () => {
             if (!selectedUser || isUserAlreadyFound(selectedUser)) return;
             const enteredPass = userPasswordInput.value;
-            const expectedPass = String(selectedUser.password || "1234");
+            const expectedPass = String(selectedUser.password || "");
             if (enteredPass !== expectedPass) {
                 setAlert("error-msg", "❌ Incorrect password!");
                 return;
@@ -1223,14 +1271,9 @@
 
         addMemberBtn.addEventListener('click', async () => {
             const name = newMemberNameInput.value.trim();
-            const pass = newMemberPasswordInput.value.trim();
 
             if (!name) {
                 alert("Please enter a member name!");
-                return;
-            }
-            if (!pass) {
-                alert("Please enter a password for this member!");
                 return;
             }
 
@@ -1239,20 +1282,50 @@
                 return;
             }
 
+            const autoPassword = generateUserPassword(name);
+
             addMemberBtn.disabled = true;
             try {
                 await addDoc(usersCol, {
                     name: name,
-                    password: pass,
+                    password: autoPassword,
                     alreadyFound: false,
                     hasChecked: false
                 });
                 newMemberNameInput.value = '';
-                newMemberPasswordInput.value = '';
             } catch (e) {
                 alert("Error saving to Firebase: " + e.message);
             }
             addMemberBtn.disabled = false;
+        });
+
+        // Download Users List (Name + Password)
+        downloadUsersBtn.addEventListener('click', () => {
+            if (usersList.length === 0) {
+                alert("No users in list to download!");
+                return;
+            }
+
+            const lines = [
+                "SECRET SANTA - USERS & PASSWORDS",
+                currentEventDate ? `Event Date: ${currentEventDate}` : "Event Date: Not set",
+                "----------------------------------------"
+            ];
+
+            usersList.forEach((u, i) => {
+                const status = isUserAlreadyFound(u) ? "Already Found" : "Pending";
+                lines.push(`${i + 1}. Name: ${u.name} | Password: ${u.password || ""} | Status: ${status}`);
+            });
+
+            const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement("a");
+            a.href = url;
+            a.download = "secret-santa-users-passwords.txt";
+            document.body.appendChild(a);
+            a.click();
+            document.body.removeChild(a);
+            URL.revokeObjectURL(url);
         });
 
         window.deleteMember = async (id) => {
