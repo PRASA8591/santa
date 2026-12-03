@@ -14,8 +14,88 @@
             --secondary: #2b9348;
             --gold: #ffd166;
             --bg-gradient: radial-gradient(circle at top, #1b3b2b 0%, #2b0912 55%, #0d0408 100%);
-            --glass: rgba(25, 12, 18, 0.72);
-            --glass-border: rgba(255, 209, 102, 0.3);
+            --glass: rgba(25, 12, 18, 0.74);
+            --glass-border: rgba(255, 209, 102, 0.32);
+            --modal-bg: #1b0a10;
+            --dropdown-bg: #1f0a10;
+            --end-card-bg: rgba(27, 67, 50, 0.35);
+            --end-card-border: rgba(116, 198, 157, 0.45);
+            --btn-text: #ffffff;
+        }
+
+        body.theme-midnight {
+            --primary: #d4a017;
+            --primary-glow: rgba(255, 209, 102, 0.45);
+            --secondary: #1d4ed8;
+            --gold: #ffe699;
+            --bg-gradient: radial-gradient(circle at top, #0f172a 0%, #1e1b4b 55%, #060913 100%);
+            --glass: rgba(12, 18, 36, 0.78);
+            --glass-border: rgba(255, 230, 153, 0.32);
+            --modal-bg: #0f172a;
+            --dropdown-bg: #111c36;
+            --end-card-bg: rgba(30, 58, 138, 0.35);
+            --end-card-border: rgba(147, 197, 253, 0.45);
+            --btn-text: #111827;
+        }
+
+        body.theme-candycane {
+            --primary: #e63946;
+            --primary-glow: rgba(230, 57, 70, 0.55);
+            --secondary: #2a9d8f;
+            --gold: #ffccd5;
+            --bg-gradient: radial-gradient(circle at top, #184e4a 0%, #4a101d 55%, #120408 100%);
+            --glass: rgba(36, 12, 20, 0.75);
+            --glass-border: rgba(255, 204, 213, 0.36);
+            --modal-bg: #240c14;
+            --dropdown-bg: #2c0f19;
+            --end-card-bg: rgba(42, 157, 143, 0.28);
+            --end-card-border: rgba(168, 218, 220, 0.45);
+            --btn-text: #ffffff;
+        }
+
+        body.theme-aurora {
+            --primary: #00b4d8;
+            --primary-glow: rgba(0, 180, 216, 0.5);
+            --secondary: #10b981;
+            --gold: #90e0ef;
+            --bg-gradient: radial-gradient(circle at top, #064e3b 0%, #0c2d48 55%, #030b14 100%);
+            --glass: rgba(8, 26, 38, 0.76);
+            --glass-border: rgba(144, 224, 239, 0.34);
+            --modal-bg: #081a26;
+            --dropdown-bg: #0c2434;
+            --end-card-bg: rgba(16, 185, 129, 0.22);
+            --end-card-border: rgba(110, 231, 183, 0.45);
+            --btn-text: #06131c;
+        }
+
+        body.theme-berry {
+            --primary: #be185d;
+            --primary-glow: rgba(190, 24, 93, 0.55);
+            --secondary: #9d174d;
+            --gold: #fbcfe8;
+            --bg-gradient: radial-gradient(circle at top, #4c1d95 0%, #500724 55%, #13030c 100%);
+            --glass: rgba(32, 8, 24, 0.76);
+            --glass-border: rgba(251, 207, 232, 0.34);
+            --modal-bg: #200818;
+            --dropdown-bg: #2b0b21;
+            --end-card-bg: rgba(157, 23, 77, 0.32);
+            --end-card-border: rgba(249, 168, 212, 0.45);
+            --btn-text: #ffffff;
+        }
+
+        body.theme-workshop {
+            --primary: #d97706;
+            --primary-glow: rgba(217, 119, 6, 0.55);
+            --secondary: #65a30d;
+            --gold: #fde68a;
+            --bg-gradient: radial-gradient(circle at top, #3f2305 0%, #291508 55%, #0d0703 100%);
+            --glass: rgba(28, 15, 7, 0.76);
+            --glass-border: rgba(253, 230, 138, 0.34);
+            --modal-bg: #1c0f07;
+            --dropdown-bg: #261409;
+            --end-card-bg: rgba(120, 53, 15, 0.36);
+            --end-card-border: rgba(252, 211, 77, 0.45);
+            --btn-text: #1c0f07;
         }
 
         * {
@@ -36,6 +116,7 @@
             padding: 20px;
             overflow-x: hidden;
             position: relative;
+            transition: background 0.4s ease;
         }
 
         /* Twinkling Stars */
@@ -53,7 +134,7 @@
             position: absolute;
             background: #fff;
             border-radius: 50%;
-            box-shadow: 0 0 8px #ffd166, 0 0 15px #fff;
+            box-shadow: 0 0 8px var(--gold), 0 0 15px #fff;
             animation: twinkle var(--duration) infinite ease-in-out;
         }
 
@@ -131,8 +212,8 @@
             top: 18px;
             background: rgba(0, 0, 0, 0.58);
             backdrop-filter: blur(8px);
-            border: 1px solid rgba(255, 209, 102, 0.35);
-            color: #ffd166;
+            border: 1px solid var(--glass-border);
+            color: var(--gold);
             padding: 8px 14px;
             border-radius: 20px;
             font-size: 12px;
@@ -160,7 +241,7 @@
             border-radius: 28px;
             padding: 32px 24px;
             width: 100%;
-            max-width: 450px;
+            max-width: 460px;
             text-align: center;
             box-shadow: 0 25px 60px rgba(0, 0, 0, 0.75), inset 0 0 20px rgba(255, 209, 102, 0.08);
             z-index: 10;
@@ -172,7 +253,7 @@
             display: block;
             margin-bottom: -8px;
             animation: spinStar 6s linear infinite;
-            filter: drop-shadow(0 0 10px #ffd166);
+            filter: drop-shadow(0 0 10px var(--gold));
         }
 
         @keyframes spinStar {
@@ -217,25 +298,54 @@
             border-radius: 20px;
             font-size: 12px;
             font-weight: 600;
-            margin-bottom: 14px;
+            margin-bottom: 8px;
         }
 
-        .how-to-link-btn {
+        .countdown-box {
+            background: rgba(0, 0, 0, 0.38);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 14px;
+            padding: 8px 12px;
+            font-size: 11.5px;
+            color: #e2e8f0;
+            margin-bottom: 12px;
+        }
+
+        .countdown-nums {
+            color: var(--gold);
+            font-weight: 700;
+            letter-spacing: 0.4px;
+        }
+
+        .utility-row {
+            display: flex;
+            justify-content: center;
+            flex-wrap: wrap;
+            gap: 8px;
+            margin-bottom: 16px;
+        }
+
+        .pill-action-btn, .theme-select {
             display: inline-flex;
             align-items: center;
-            gap: 6px;
+            gap: 5px;
             background: rgba(255, 255, 255, 0.1);
             border: 1px solid rgba(255, 255, 255, 0.22);
             color: #fff;
-            padding: 7px 14px;
+            padding: 6px 12px;
             border-radius: 20px;
-            font-size: 12px;
+            font-size: 11.5px;
             cursor: pointer;
-            margin-bottom: 18px;
             transition: 0.2s;
+            outline: none;
         }
 
-        .how-to-link-btn:hover {
+        .theme-select option {
+            background: var(--dropdown-bg);
+            color: #fff;
+        }
+
+        .pill-action-btn:hover, .theme-select:hover {
             background: rgba(255, 209, 102, 0.18);
             border-color: var(--gold);
             color: var(--gold);
@@ -298,7 +408,7 @@
             top: 106%;
             left: 0;
             right: 0;
-            background: #1f0a10;
+            background: var(--dropdown-bg);
             border: 1px solid var(--gold);
             border-radius: 14px;
             max-height: 190px;
@@ -327,7 +437,7 @@
         .mini-lock-tag {
             font-size: 10px;
             background: rgba(255, 255, 255, 0.14);
-            color: #ffd166;
+            color: var(--gold);
             padding: 2px 7px;
             border-radius: 8px;
         }
@@ -347,13 +457,20 @@
         }
 
         .btn-primary {
-            background: linear-gradient(45deg, var(--primary), #ff4d6d);
-            color: white;
+            background: linear-gradient(45deg, var(--primary), #ff758f);
+            color: var(--btn-text);
             box-shadow: 0 8px 20px var(--primary-glow);
+        }
+
+        body.theme-midnight .btn-primary,
+        body.theme-aurora .btn-primary,
+        body.theme-workshop .btn-primary {
+            background: linear-gradient(45deg, var(--primary), var(--gold));
         }
 
         .btn-primary:disabled {
             background: #4a4a4a;
+            color: #cbd5e1;
             box-shadow: none;
             cursor: not-allowed;
             opacity: 0.55;
@@ -361,7 +478,7 @@
 
         .btn-primary:not(:disabled):hover {
             transform: translateY(-2px);
-            box-shadow: 0 12px 25px rgba(217, 4, 41, 0.8);
+            box-shadow: 0 12px 25px var(--primary-glow);
         }
 
         .btn-find {
@@ -430,27 +547,85 @@
             100% { transform: rotate(0deg) scale(1); }
         }
 
-        /* Result Box */
-        .result-box {
-            background: rgba(0, 0, 0, 0.45);
+        /* Scratch-to-Reveal Card */
+        .scratch-stage {
+            position: relative;
+            width: 100%;
+            min-height: 145px;
+            background: rgba(0, 0, 0, 0.5);
             border: 2px dashed var(--gold);
             border-radius: 20px;
-            padding: 24px 15px;
-            margin: 16px 0;
+            margin: 14px 0 10px;
+            overflow: hidden;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            padding: 20px 14px;
+            user-select: none;
+        }
+
+        .scratch-underlay {
+            position: relative;
+            z-index: 1;
+            text-align: center;
         }
 
         .result-name {
             font-size: 26px;
             font-weight: 700;
             color: var(--gold);
-            margin-top: 6px;
+            margin-top: 4px;
             text-shadow: 0 2px 12px rgba(255, 209, 102, 0.5);
+        }
+
+        .receiver-hint-box {
+            margin-top: 10px;
+            background: rgba(255, 209, 102, 0.14);
+            border: 1px solid rgba(255, 209, 102, 0.4);
+            color: #fff3b0;
+            padding: 7px 12px;
+            border-radius: 10px;
+            font-size: 12px;
+            display: none;
+        }
+
+        #scratch-canvas {
+            position: absolute;
+            inset: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 2;
+            cursor: grab;
+            touch-action: none;
+            transition: opacity 0.35s ease;
+        }
+
+        #scratch-canvas.revealed {
+            opacity: 0;
+            pointer-events: none;
+        }
+
+        .scratch-helper {
+            font-size: 11.5px;
+            color: #cbd5e1;
+            margin-bottom: 8px;
+        }
+
+        .reveal-instant-link {
+            background: none;
+            border: none;
+            color: var(--gold);
+            text-decoration: underline;
+            font-size: 11.5px;
+            cursor: pointer;
+            margin-bottom: 10px;
         }
 
         /* End Screen Card */
         .end-card {
-            background: rgba(27, 67, 50, 0.35);
-            border: 1px solid rgba(116, 198, 157, 0.45);
+            background: var(--end-card-bg);
+            border: 1px solid var(--end-card-border);
             border-radius: 20px;
             padding: 24px 18px;
             margin: 14px 0 18px;
@@ -458,7 +633,7 @@
 
         .end-title {
             font-family: 'Mountains of Christmas', cursive;
-            font-size: 30px;
+            font-size: 32px;
             color: var(--gold);
             margin-bottom: 8px;
         }
@@ -472,13 +647,46 @@
 
         .end-date-note {
             font-size: 12px;
-            color: #95d5b2;
-            background: rgba(0, 0, 0, 0.3);
+            color: #e2e8f0;
+            background: rgba(0, 0, 0, 0.32);
             padding: 8px 12px;
             border-radius: 10px;
         }
 
         /* Admin Section */
+        .progress-card {
+            background: rgba(0, 0, 0, 0.4);
+            border: 1px solid rgba(255, 255, 255, 0.14);
+            border-radius: 14px;
+            padding: 10px 12px;
+            margin-bottom: 12px;
+            text-align: left;
+        }
+
+        .progress-top {
+            display: flex;
+            justify-content: space-between;
+            font-size: 12px;
+            color: var(--gold);
+            font-weight: 600;
+            margin-bottom: 6px;
+        }
+
+        .progress-track {
+            width: 100%;
+            height: 8px;
+            background: rgba(255, 255, 255, 0.12);
+            border-radius: 999px;
+            overflow: hidden;
+        }
+
+        .progress-fill {
+            height: 100%;
+            width: 0%;
+            background: linear-gradient(90deg, #2b9348, var(--gold));
+            transition: width 0.3s ease;
+        }
+
         .admin-section-box {
             background: rgba(0, 0, 0, 0.35);
             border: 1px solid rgba(255, 255, 255, 0.12);
@@ -503,9 +711,9 @@
         }
 
         .admin-list {
-            max-height: 175px;
+            max-height: 185px;
             overflow-y: auto;
-            margin: 10px 0 12px;
+            margin: 8px 0 12px;
             text-align: left;
             background: rgba(0, 0, 0, 0.4);
             border-radius: 14px;
@@ -517,9 +725,21 @@
             display: flex;
             justify-content: space-between;
             align-items: center;
+            gap: 8px;
             padding: 8px 10px;
             border-bottom: 1px solid rgba(255,255,255,0.08);
             font-size: 13px;
+        }
+
+        .admin-user-meta {
+            display: flex;
+            flex-direction: column;
+            gap: 2px;
+        }
+
+        .admin-user-sub {
+            font-size: 11px;
+            color: #cbd5e1;
         }
 
         .badge {
@@ -527,10 +747,38 @@
             padding: 2px 8px;
             border-radius: 10px;
             background: #2b9348;
-            margin-left: 6px;
+            color: #fff;
+            margin-left: 4px;
         }
 
         .badge.pending { background: #555; }
+
+        .admin-row-actions {
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-shrink: 0;
+        }
+
+        .copy-pass-btn {
+            background: rgba(59, 130, 246, 0.22);
+            border: 1px solid rgba(147, 197, 253, 0.45);
+            color: #bfdbfe;
+            padding: 4px 7px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 11px;
+        }
+
+        .unlock-btn {
+            background: rgba(255, 209, 102, 0.2);
+            border: 1px solid rgba(255, 209, 102, 0.5);
+            color: var(--gold);
+            padding: 4px 8px;
+            border-radius: 6px;
+            cursor: pointer;
+            font-size: 11px;
+        }
 
         .delete-btn {
             background: #d90429;
@@ -571,7 +819,7 @@
         }
 
         .modal-card {
-            background: #1b0a10;
+            background: var(--modal-bg);
             border: 1.5px solid var(--gold);
             border-radius: 22px;
             width: 100%;
@@ -617,7 +865,7 @@
 
         .guide-block h3 {
             font-size: 14px;
-            color: #ffd166;
+            color: var(--gold);
             margin-bottom: 8px;
         }
 
@@ -694,7 +942,7 @@
     </div>
 
     <!-- Sound & Admin Controls -->
-    <button class="top-bar-btn sound-btn" id="sound-toggle-btn" title="Toggle Christmas Music">🔊 Music</button>
+    <button class="top-bar-btn sound-btn" id="sound-toggle-btn" title="Toggle Christmas Music & SFX">🔊 Music & SFX</button>
     <button class="top-bar-btn admin-btn" id="open-admin-btn">⚙️ Admin</button>
 
     <!-- Main Container -->
@@ -704,11 +952,22 @@
         <h1>Secret Santa</h1>
         <p class="subtitle">✨ Find out who you're gifting this Christmas! ✨</p>
         <div class="event-date-pill" id="event-date-badge">📅 Event Date: Loading...</div>
+        <div class="countdown-box" id="countdown-display">⏳ Countdown: Set event date in Admin</div>
+
+        <div class="utility-row">
+            <button type="button" class="pill-action-btn" id="how-to-use-btn">📖 How to Use / භාවිතා කරන විදිහ</button>
+            <select class="theme-select" id="theme-select" aria-label="Choose Theme">
+                <option value="festive">🎨 Theme: Festive</option>
+                <option value="midnight">✨ Theme: Midnight Gold</option>
+                <option value="candycane">🍬 Theme: Candy Cane</option>
+                <option value="aurora">🌌 Theme: Nordic Aurora</option>
+                <option value="berry">🍓 Theme: Velvet Berry</option>
+                <option value="workshop">🪵 Theme: Santa Workshop</option>
+            </select>
+        </div>
 
         <!-- STEP 1: Select Name & Enter Password -->
         <div id="step-1" class="step active">
-            <button type="button" class="how-to-link-btn" id="how-to-use-btn">📖 How to Use / භාවිතා කරන විදිහ</button>
-
             <div class="input-group">
                 <input type="text" id="name-input" placeholder="🔍 Type & select your name..." autocomplete="off">
                 <div id="autocomplete-list" class="autocomplete-list"></div>
@@ -739,14 +998,22 @@
             <p style="font-size: 12px; color: #ccc; margin-top: 8px;">Checking the North Pole list ✨</p>
         </div>
 
-        <!-- STEP 4: Result Reveal -->
+        <!-- STEP 4: Scratch-to-Reveal Result -->
         <div id="step-4" class="step">
             <p style="font-size: 14px; color: #eee;">You are the Secret Santa for:</p>
-            <div class="result-box">
-                <span style="font-size: 32px;">🎄🎁🎄</span>
-                <div id="match-result" class="result-name">---</div>
+            <p class="scratch-helper" id="scratch-helper-text">✨ Scratch the golden card below to reveal your match!</p>
+
+            <div class="scratch-stage" id="scratch-stage">
+                <div class="scratch-underlay">
+                    <span style="font-size: 28px;">🎄🎁🎄</span>
+                    <div id="match-result" class="result-name">---</div>
+                    <div id="receiver-hint-box" class="receiver-hint-box"></div>
+                </div>
+                <canvas id="scratch-canvas"></canvas>
             </div>
-            <p style="font-size: 12px; color: #ffccd5; margin-bottom: 14px;">🤫 Shhh! Keep it a secret until gift exchange day!</p>
+
+            <button type="button" class="reveal-instant-link" id="instant-reveal-btn">Tap to Reveal Instantly</button>
+            <p style="font-size: 12px; color: #ffccd5; margin-bottom: 12px;">🤫 Shhh! Keep it a secret until gift exchange day!</p>
             <button id="continue-end-btn" class="btn btn-primary">Continue ➔</button>
         </div>
 
@@ -754,7 +1021,7 @@
         <div id="step-end" class="step">
             <div style="font-size: 46px; margin-bottom: 6px;">🎄✨🎁</div>
             <div class="end-card">
-                <div class="end-title">Merry Christmas & Happy Holidays!</div>
+                <div class="end-title">Merry Christmas!</div>
                 <p class="end-quote">
                     May this festive season bring joy, laughter, and warm moments to our team. Get a thoughtful little surprise ready and bring it on the event day! 🎅❤️
                 </p>
@@ -765,7 +1032,18 @@
 
         <!-- ADMIN PANEL -->
         <div id="step-admin" class="step">
-            <h3 style="color: var(--gold); margin-bottom: 12px;">⚙️ Santa's Admin Panel</h3>
+            <h3 style="color: var(--gold); margin-bottom: 10px;">⚙️ Santa's Admin Panel</h3>
+
+            <!-- Live Selection Progress Counter -->
+            <div class="progress-card">
+                <div class="progress-top">
+                    <span id="admin-progress-label">Selected: 0 / 0</span>
+                    <span id="admin-progress-pct">0%</span>
+                </div>
+                <div class="progress-track">
+                    <div class="progress-fill" id="admin-progress-fill"></div>
+                </div>
+            </div>
 
             <!-- Event Date Setter -->
             <div class="admin-section-box">
@@ -776,20 +1054,26 @@
                 </div>
             </div>
 
-            <!-- Add Member (Auto Password Generated) -->
+            <!-- Add Member (Auto Password + Optional Gift Hint) -->
             <div class="admin-section-box">
                 <span class="admin-label">➕ Add Member (Auto Password)</span>
-                <p class="admin-hint">Format: Capitalized first letter + lowercase rest + @ + 3 digits (e.g. Punsara@482)</p>
-                <div class="flex-row">
-                    <input type="text" id="new-member-name" placeholder="Enter member name..." style="padding: 10px;">
+                <p class="admin-hint">Password format: First letter Cap + lowercase rest + @ + 3 digits (e.g. Punsara@482)</p>
+                <div class="flex-row" style="margin-bottom: 8px;">
+                    <input type="text" id="new-member-name" placeholder="Member name..." style="padding: 10px;">
                     <button id="add-member-btn" class="btn btn-primary" style="width: auto; padding: 10px 16px; font-size: 12px;">Add</button>
                 </div>
+                <input type="text" id="new-member-hint" placeholder="Optional gift hint / wishlist (e.g. Snacks, Mug)..." style="padding: 9px 12px; font-size: 12.5px;">
+            </div>
+
+            <!-- Search Filter in Admin -->
+            <div style="margin-bottom: 6px;">
+                <input type="text" id="admin-search-input" placeholder="🔎 Filter members in list..." style="padding: 9px 13px; font-size: 12.5px;">
             </div>
 
             <div class="admin-list" id="admin-member-list"></div>
 
             <button id="download-users-btn" class="btn btn-download">📥 Download Users & Passwords</button>
-            <button id="reset-matches-btn" class="btn btn-secondary" style="background: #9b001c; margin-top: 8px;">🔄 Reset Selections</button>
+            <button id="reset-matches-btn" class="btn btn-secondary" style="background: #9b001c; margin-top: 8px;">🔄 Reset All Selections</button>
             <button id="close-admin-btn" class="btn btn-secondary">← Back to App</button>
         </div>
     </div>
@@ -808,8 +1092,8 @@
                     <li><strong>නම තෝරන්න:</strong> පළමු කොටුවේ ඔබේ නම ටයිප් කර පහළින් පෙන්වන ලැයිස්තුවෙන් ඔබේ නම ක්ලික් කරන්න.</li>
                     <li><strong>Already Found පරීක්ෂාව:</strong> ඔබ දැනටමත් ඔබේ match එක බලා ඇත්නම්, නම තෝරද්දීම <em>Already Found</em> ලෙස පෙන්වන අතර නැවත ඉදිරියට යා නොහැක.</li>
                     <li><strong>Password ඇතුළත් කරන්න:</strong> තවමත් බලා නැති නම්, ඔබට ලබා දී ඇති Password එක නිවැරදිව ඇතුළත් කර <strong>Next</strong> ඔබන්න.</li>
-                    <li><strong>Find My Match:</strong> <strong>Find My Match</strong> බට්න් එක ක්ලික් කළ පසු, පොඩි loading animation එකකින් අනතුරුව ඔබ තෑග්ග ලබා දිය යුතු පුද්ගලයාගේ නම පෙන්වයි.</li>
-                    <li><strong>තෑගි ලෑස්ති කර ගෙන එන්න:</strong> නියමිත Event දිනය වන විට තෑගි ටික කල්තියා ලෑස්ති කරගෙන, <strong>එම දිනයට අනිවාර්යයෙන්ම රැගෙන එන්න</strong>. ඉහළ වම්පස බට්න් එකෙන් music mute/unmute කළ හැක.</li>
+                    <li><strong>Find My Match & Scratch:</strong> <strong>Find My Match</strong> බට්න් එක ක්ලික් කළ පසු, animation එක අවසානයේ පෙන්වන card එක scratch කර (හරි tap කර) ඔබ තෑග්ග දිය යුතු කෙනාගේ නම බලාගන්න.</li>
+                    <li><strong>තෑගි ලෑස්ති කර ගෙන එන්න:</strong> නියමිත Event දිනය වන විට තෑගි ටික කල්තියා ලෑස්ති කරගෙන, <strong>එම දිනයට අනිවාර්යයෙන්ම රැගෙන එන්න</strong>. ඉහළ වම්පස බට්න් එකෙන් music සහ sound effects mute/unmute කළ හැක.</li>
                 </ol>
                 <div class="budget-highlight-box">
                     🎁 වැදගත්: මේකට ලොකු ගණන් වල තෑගි ඕනි නෑ! සරල, ආදරණීය පොඩි තෑග්ගක් වුණත් හොඳටම ඇති.
@@ -822,8 +1106,8 @@
                     <li><strong>Select Your Name:</strong> Type your name in the box and click your name from the dropdown suggestions.</li>
                     <li><strong>One-Time Check (Already Found):</strong> If you have already checked your match, it will show <em>Already Found</em> and block another try.</li>
                     <li><strong>Enter Password:</strong> If you haven't checked yet, enter your password and tap <strong>Next</strong>.</li>
-                    <li><strong>Find My Match:</strong> Tap <strong>Find My Match</strong> and wait briefly for the animation to reveal who you are gifting.</li>
-                    <li><strong>Prepare & Bring Your Gift:</strong> Have your gift ready ahead of the event date and <strong>make sure to bring it on that day</strong>. Use the top-left button anytime to mute/unmute music.</li>
+                    <li><strong>Find My Match & Scratch:</strong> Tap <strong>Find My Match</strong>, then scratch the card (or tap to reveal) to see who you are gifting.</li>
+                    <li><strong>Prepare & Bring Your Gift:</strong> Have your gift ready ahead of the event date and <strong>make sure to bring it on that day</strong>. Use the top-left button anytime to mute/unmute music & sound effects.</li>
                 </ol>
                 <div class="budget-highlight-box">
                     🎁 IMPORTANT: Expensive gifts are NOT required! A thoughtful, simple little gift is more than enough.
@@ -881,10 +1165,70 @@
             return `${basePart}@${threeDigits}`;
         }
 
-        // MP3 Audio Control
+        // MP3 Audio + Mini Festive Sound Effects (Web Audio API)
         const xmasAudio = document.getElementById("xmas-audio");
         const soundBtn = document.getElementById("sound-toggle-btn");
         let isMuted = false;
+        let sfxCtx = null;
+        let lastScratchSfxTime = 0;
+
+        function ensureSfxCtx() {
+            if (isMuted) return null;
+            if (!sfxCtx) {
+                const AudioContextClass = window.AudioContext || window.webkitAudioContext;
+                if (AudioContextClass) sfxCtx = new AudioContextClass();
+            }
+            if (sfxCtx && sfxCtx.state === "suspended") {
+                sfxCtx.resume().catch(() => {});
+            }
+            return sfxCtx;
+        }
+
+        function playTone(freq, duration, type = "sine", volume = 0.04, delay = 0) {
+            const ctx = ensureSfxCtx();
+            if (!ctx) return;
+            const now = ctx.currentTime + delay;
+            const osc = ctx.createOscillator();
+            const gain = ctx.createGain();
+            osc.type = type;
+            osc.frequency.setValueAtTime(freq, now);
+
+            gain.gain.setValueAtTime(0.0001, now);
+            gain.gain.exponentialRampToValueAtTime(volume, now + 0.015);
+            gain.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+            osc.connect(gain);
+            gain.connect(ctx.destination);
+            osc.start(now);
+            osc.stop(now + duration + 0.02);
+        }
+
+        function playClickSfx() {
+            playTone(620, 0.08, "triangle", 0.035, 0);
+        }
+
+        function playFindSfx() {
+            playTone(523.25, 0.12, "triangle", 0.045, 0);
+            playTone(659.25, 0.12, "triangle", 0.045, 0.09);
+            playTone(783.99, 0.18, "triangle", 0.05, 0.18);
+        }
+
+        function playScratchSfx() {
+            if (isMuted) return;
+            const nowMs = Date.now();
+            if (nowMs - lastScratchSfxTime < 85) return;
+            lastScratchSfxTime = nowMs;
+
+            const randomSparkleFreq = 950 + Math.floor(Math.random() * 550);
+            playTone(randomSparkleFreq, 0.045, "sine", 0.022, 0);
+        }
+
+        function playRevealChimeSfx() {
+            playTone(587.33, 0.14, "sine", 0.05, 0);
+            playTone(739.99, 0.14, "sine", 0.05, 0.1);
+            playTone(880.00, 0.16, "sine", 0.055, 0.2);
+            playTone(1174.66, 0.35, "triangle", 0.055, 0.3);
+        }
 
         function tryPlayAudio() {
             if (isMuted) return;
@@ -893,7 +1237,10 @@
 
         window.addEventListener("load", tryPlayAudio);
         document.addEventListener("pointerdown", () => {
-            if (!isMuted && xmasAudio.paused) tryPlayAudio();
+            if (!isMuted) {
+                ensureSfxCtx();
+                if (xmasAudio.paused) tryPlayAudio();
+            }
         }, { once: true });
 
         soundBtn.addEventListener("click", () => {
@@ -903,7 +1250,28 @@
                 soundBtn.innerHTML = "🔇 Muted";
             } else {
                 xmasAudio.play().catch(() => {});
-                soundBtn.innerHTML = "🔊 Music";
+                ensureSfxCtx();
+                playClickSfx();
+                soundBtn.innerHTML = "🔊 Music & SFX";
+            }
+        });
+
+        // Theme Selector (6 themes)
+        const themeSelect = document.getElementById("theme-select");
+        const themeClasses = [
+            "theme-midnight",
+            "theme-candycane",
+            "theme-aurora",
+            "theme-berry",
+            "theme-workshop"
+        ];
+
+        themeSelect.addEventListener("change", () => {
+            playClickSfx();
+            document.body.classList.remove(...themeClasses);
+            const chosen = themeSelect.value;
+            if (chosen !== "festive") {
+                document.body.classList.add(`theme-${chosen}`);
             }
         });
 
@@ -912,6 +1280,7 @@
         let selectedRecords = [];
         let selectedUser = null;
         let currentEventDate = "";
+        let countdownInterval = null;
 
         // DOM Elements
         const nameInput = document.getElementById('name-input');
@@ -926,10 +1295,21 @@
         const finishBtn = document.getElementById('finish-btn');
         const selectedUserDisplay = document.getElementById('selected-user-display');
         const matchResult = document.getElementById('match-result');
+        const receiverHintBox = document.getElementById('receiver-hint-box');
         const loadingText = document.getElementById('loading-text');
         const dbStatus = document.getElementById('db-status');
         const eventDateBadge = document.getElementById('event-date-badge');
+        const countdownDisplay = document.getElementById('countdown-display');
         const endEventDate = document.getElementById('end-event-date');
+
+        // Scratch Card Elements
+        const scratchStage = document.getElementById('scratch-stage');
+        const scratchCanvas = document.getElementById('scratch-canvas');
+        const scratchCtx = scratchCanvas.getContext('2d');
+        const scratchHelperText = document.getElementById('scratch-helper-text');
+        const instantRevealBtn = document.getElementById('instant-reveal-btn');
+        let isScratching = false;
+        let isScratchedRevealed = false;
 
         // How To Use Modal Elements
         const howToModal = document.getElementById('how-to-modal');
@@ -937,9 +1317,18 @@
         const closeHowToBtn = document.getElementById('close-how-to-btn');
         const gotItBtn = document.getElementById('got-it-btn');
 
-        howToUseBtn.addEventListener('click', () => howToModal.classList.add('open'));
-        closeHowToBtn.addEventListener('click', () => howToModal.classList.remove('open'));
-        gotItBtn.addEventListener('click', () => howToModal.classList.remove('open'));
+        howToUseBtn.addEventListener('click', () => {
+            playClickSfx();
+            howToModal.classList.add('open');
+        });
+        closeHowToBtn.addEventListener('click', () => {
+            playClickSfx();
+            howToModal.classList.remove('open');
+        });
+        gotItBtn.addEventListener('click', () => {
+            playClickSfx();
+            howToModal.classList.remove('open');
+        });
         howToModal.addEventListener('click', (e) => {
             if (e.target === howToModal) howToModal.classList.remove('open');
         });
@@ -949,7 +1338,12 @@
         const closeAdminBtn = document.getElementById('close-admin-btn');
         const addMemberBtn = document.getElementById('add-member-btn');
         const newMemberNameInput = document.getElementById('new-member-name');
+        const newMemberHintInput = document.getElementById('new-member-hint');
+        const adminSearchInput = document.getElementById('admin-search-input');
         const adminMemberList = document.getElementById('admin-member-list');
+        const adminProgressLabel = document.getElementById('admin-progress-label');
+        const adminProgressPct = document.getElementById('admin-progress-pct');
+        const adminProgressFill = document.getElementById('admin-progress-fill');
         const downloadUsersBtn = document.getElementById('download-users-btn');
         const resetMatchesBtn = document.getElementById('reset-matches-btn');
         const adminEventDateInput = document.getElementById('admin-event-date');
@@ -971,6 +1365,38 @@
             });
         }
 
+        function updateCountdown() {
+            if (!currentEventDate) {
+                countdownDisplay.innerHTML = "⏳ Countdown: Set event date in Admin";
+                return;
+            }
+            const targetTime = new Date(currentEventDate + "T09:00:00").getTime();
+            const now = Date.now();
+            const diff = targetTime - now;
+
+            if (isNaN(targetTime)) {
+                countdownDisplay.innerHTML = "⏳ Countdown: Invalid date";
+                return;
+            }
+            if (diff <= 0) {
+                countdownDisplay.innerHTML = `🎄 <span class="countdown-nums">Gift Exchange Day Is Here!</span>`;
+                return;
+            }
+
+            const days = Math.floor(diff / (1000 * 60 * 60 * 24));
+            const hours = Math.floor((diff / (1000 * 60 * 60)) % 24);
+            const minutes = Math.floor((diff / (1000 * 60)) % 60);
+            const seconds = Math.floor((diff / 1000) % 60);
+
+            countdownDisplay.innerHTML = `⏳ Starts in: <span class="countdown-nums">${days}d ${hours}h ${minutes}m ${seconds}s</span>`;
+        }
+
+        function startCountdownLoop() {
+            if (countdownInterval) clearInterval(countdownInterval);
+            updateCountdown();
+            countdownInterval = setInterval(updateCountdown, 1000);
+        }
+
         // Listen to Event Settings
         onSnapshot(eventSettingsDocRef, (docSnap) => {
             if (docSnap.exists() && docSnap.data().eventDate) {
@@ -983,6 +1409,7 @@
             endEventDate.textContent = currentEventDate
                 ? `${formatEventDate(currentEventDate)} — Have your gift ready & bring it on that day! 🎁`
                 : "📅 Gift Exchange Date will be shared by Admin soon!";
+            startCountdownLoop();
         });
 
         // Real-time `users` listener
@@ -1000,6 +1427,7 @@
                     evaluateSelectedUserState();
                 }
             }
+            updateAdminProgress();
             renderAdminList();
         }, (error) => {
             console.error("Firestore Error:", error);
@@ -1016,12 +1444,23 @@
             if (selectedUser) {
                 evaluateSelectedUserState();
             }
+            updateAdminProgress();
+            renderAdminList();
         });
 
         function isUserAlreadyFound(user) {
             if (!user) return false;
             const inSelected = selectedRecords.some(s => s.giverId === user.id);
             return Boolean(user.alreadyFound || user.hasChecked || inSelected);
+        }
+
+        function updateAdminProgress() {
+            const total = usersList.length;
+            const done = usersList.filter(u => isUserAlreadyFound(u)).length;
+            const pct = total > 0 ? Math.round((done / total) * 100) : 0;
+            adminProgressLabel.textContent = `Selected: ${done} / ${total}`;
+            adminProgressPct.textContent = `${pct}%`;
+            adminProgressFill.style.width = `${pct}%`;
         }
 
         function setAlert(type, message) {
@@ -1106,6 +1545,7 @@
                         ${already ? '<span class="mini-lock-tag">Already Found</span>' : ''}
                     `;
                     div.addEventListener('click', () => {
+                        playClickSfx();
                         nameInput.value = person.name;
                         selectedUser = person;
                         userPasswordInput.value = '';
@@ -1138,11 +1578,15 @@
                 setAlert("error-msg", "❌ Incorrect password!");
                 return;
             }
+            playClickSfx();
             selectedUserDisplay.textContent = selectedUser.name;
             showStep('step-2');
         });
 
-        backBtn.addEventListener('click', () => showStep('step-1'));
+        backBtn.addEventListener('click', () => {
+            playClickSfx();
+            showStep('step-1');
+        });
 
         function resetToStart() {
             nameInput.value = '';
@@ -1152,8 +1596,116 @@
             showStep('step-1');
         }
 
-        continueEndBtn.addEventListener('click', () => showStep('step-end'));
-        finishBtn.addEventListener('click', resetToStart);
+        continueEndBtn.addEventListener('click', () => {
+            playClickSfx();
+            showStep('step-end');
+        });
+        finishBtn.addEventListener('click', () => {
+            playClickSfx();
+            resetToStart();
+        });
+
+        // Scratch Card Setup & Logic
+        function initScratchOverlay() {
+            isScratchedRevealed = false;
+            scratchCanvas.classList.remove('revealed');
+            scratchHelperText.textContent = "✨ Scratch the golden card below to reveal your match!";
+            instantRevealBtn.style.display = "inline-block";
+
+            const rect = scratchStage.getBoundingClientRect();
+            const width = Math.max(260, Math.floor(rect.width || 360));
+            const height = Math.max(145, Math.floor(rect.height || 145));
+            const dpr = window.devicePixelRatio || 1;
+
+            scratchCanvas.width = width * dpr;
+            scratchCanvas.height = height * dpr;
+            scratchCtx.setTransform(dpr, 0, 0, dpr, 0, 0);
+
+            scratchCtx.globalCompositeOperation = "source-over";
+            const grad = scratchCtx.createLinearGradient(0, 0, width, height);
+            grad.addColorStop(0, "#d90429");
+            grad.addColorStop(0.5, "#b58300");
+            grad.addColorStop(1, "#1b4332");
+            scratchCtx.fillStyle = grad;
+            scratchCtx.fillRect(0, 0, width, height);
+
+            scratchCtx.strokeStyle = "rgba(255, 209, 102, 0.55)";
+            scratchCtx.lineWidth = 2;
+            scratchCtx.strokeRect(8, 8, width - 16, height - 16);
+
+            scratchCtx.fillStyle = "#fff8dc";
+            scratchCtx.font = "600 15px Poppins, sans-serif";
+            scratchCtx.textAlign = "center";
+            scratchCtx.textBaseline = "middle";
+            scratchCtx.fillText("🎁 Scratch Here to Reveal 🎁", width / 2, height / 2 - 8);
+            scratchCtx.font = "400 11.5px Poppins, sans-serif";
+            scratchCtx.fillStyle = "#ffd166";
+            scratchCtx.fillText("Rub with finger or mouse", width / 2, height / 2 + 15);
+        }
+
+        function triggerScratchComplete() {
+            if (isScratchedRevealed) return;
+            isScratchedRevealed = true;
+            scratchCanvas.classList.add('revealed');
+            instantRevealBtn.style.display = "none";
+            scratchHelperText.textContent = "🎉 Secret Match Revealed!";
+            playRevealChimeSfx();
+
+            confetti({
+                particleCount: 110,
+                spread: 75,
+                origin: { y: 0.6 }
+            });
+        }
+
+        function scratchAtPoint(clientX, clientY) {
+            if (isScratchedRevealed) return;
+            playScratchSfx();
+
+            const rect = scratchCanvas.getBoundingClientRect();
+            const x = clientX - rect.left;
+            const y = clientY - rect.top;
+
+            scratchCtx.globalCompositeOperation = "destination-out";
+            scratchCtx.beginPath();
+            scratchCtx.arc(x, y, 22, 0, Math.PI * 2);
+            scratchCtx.fill();
+
+            const imgData = scratchCtx.getImageData(0, 0, scratchCanvas.width, scratchCanvas.height).data;
+            let transparentPixels = 0;
+            const step = 16;
+            let sampled = 0;
+
+            for (let i = 3; i < imgData.length; i += 4 * step) {
+                sampled++;
+                if (imgData[i] < 128) transparentPixels++;
+            }
+
+            if (sampled > 0 && (transparentPixels / sampled) >= 0.48) {
+                triggerScratchComplete();
+            }
+        }
+
+        scratchCanvas.addEventListener("pointerdown", (e) => {
+            isScratching = true;
+            scratchCanvas.setPointerCapture(e.pointerId);
+            scratchAtPoint(e.clientX, e.clientY);
+        });
+
+        scratchCanvas.addEventListener("pointermove", (e) => {
+            if (!isScratching) return;
+            scratchAtPoint(e.clientX, e.clientY);
+        });
+
+        scratchCanvas.addEventListener("pointerup", () => {
+            isScratching = false;
+        });
+
+        scratchCanvas.addEventListener("pointercancel", () => {
+            isScratching = false;
+        });
+
+        instantRevealBtn.addEventListener("click", triggerScratchComplete);
 
         // Random selection on click -> saves to `selected` collection & locks user
         async function selectRandomReceiverForUser(giver) {
@@ -1162,7 +1714,10 @@
 
             const existingForGiver = currentSelected.find(item => item.giverId === giver.id);
             if (existingForGiver) {
-                return existingForGiver.receiverName;
+                return {
+                    receiverId: existingForGiver.receiverId,
+                    receiverName: existingForGiver.receiverName
+                };
             }
 
             if (usersList.length < 2) {
@@ -1195,7 +1750,10 @@
                 hasChecked: true
             });
 
-            return chosenReceiver.name;
+            return {
+                receiverId: chosenReceiver.id,
+                receiverName: chosenReceiver.name
+            };
         }
 
         // Find Button Flow
@@ -1207,11 +1765,12 @@
                 return;
             }
 
+            playFindSfx();
             findBtn.disabled = true;
-            const receiverName = await selectRandomReceiverForUser(selectedUser);
+            const matchObj = await selectRandomReceiverForUser(selectedUser);
             findBtn.disabled = false;
 
-            if (!receiverName) return;
+            if (!matchObj) return;
 
             showStep('step-3');
 
@@ -1229,29 +1788,42 @@
 
             setTimeout(() => {
                 clearInterval(textInterval);
-                matchResult.textContent = receiverName;
-                showStep('step-4');
+                matchResult.textContent = matchObj.receiverName;
 
-                confetti({
-                    particleCount: 110,
-                    spread: 75,
-                    origin: { y: 0.6 }
-                });
+                const receiverUser = usersList.find(u => u.id === matchObj.receiverId || u.name === matchObj.receiverName);
+                const hintText = receiverUser && receiverUser.hint ? String(receiverUser.hint).trim() : "";
+
+                if (hintText) {
+                    receiverHintBox.textContent = `💡 Gift Hint: ${hintText}`;
+                    receiverHintBox.style.display = "block";
+                } else {
+                    receiverHintBox.textContent = "";
+                    receiverHintBox.style.display = "none";
+                }
+
+                showStep('step-4');
+                requestAnimationFrame(() => initScratchOverlay());
             }, 2800);
         });
 
         // Admin Panel (PIN: 8591, never displayed in UI or prompt)
         openAdminBtn.addEventListener('click', () => {
+            playClickSfx();
             const pass = prompt("Enter Admin PIN:");
             if (pass === ADMIN_PIN) {
                 adminEventDateInput.value = currentEventDate;
+                updateAdminProgress();
                 showStep('step-admin');
+                renderAdminList();
             } else if (pass !== null) {
                 alert("Incorrect PIN!");
             }
         });
 
-        closeAdminBtn.addEventListener('click', () => showStep('step-1'));
+        closeAdminBtn.addEventListener('click', () => {
+            playClickSfx();
+            showStep('step-1');
+        });
 
         saveDateBtn.addEventListener('click', async () => {
             const chosenDate = adminEventDateInput.value;
@@ -1259,9 +1831,11 @@
                 alert("Please select a date first!");
                 return;
             }
+            playClickSfx();
             saveDateBtn.disabled = true;
             try {
                 await setDoc(eventSettingsDocRef, { eventDate: chosenDate }, { merge: true });
+                updateCountdown();
                 alert("Event date saved!");
             } catch (e) {
                 alert("Error saving date: " + e.message);
@@ -1271,6 +1845,7 @@
 
         addMemberBtn.addEventListener('click', async () => {
             const name = newMemberNameInput.value.trim();
+            const hint = newMemberHintInput.value.trim();
 
             if (!name) {
                 alert("Please enter a member name!");
@@ -1282,6 +1857,7 @@
                 return;
             }
 
+            playClickSfx();
             const autoPassword = generateUserPassword(name);
 
             addMemberBtn.disabled = true;
@@ -1289,15 +1865,51 @@
                 await addDoc(usersCol, {
                     name: name,
                     password: autoPassword,
+                    hint: hint,
                     alreadyFound: false,
                     hasChecked: false
                 });
                 newMemberNameInput.value = '';
+                newMemberHintInput.value = '';
             } catch (e) {
                 alert("Error saving to Firebase: " + e.message);
             }
             addMemberBtn.disabled = false;
         });
+
+        // Individual Password Copy in Admin
+        window.copyUserPassword = async (encodedPass, userName) => {
+            playClickSfx();
+            const passText = decodeURIComponent(encodedPass);
+            try {
+                await navigator.clipboard.writeText(passText);
+                alert(`Copied password for ${userName}: ${passText}`);
+            } catch (_) {
+                prompt(`Password for ${userName}:`, passText);
+            }
+        };
+
+        // Per-User Unlock / Reset Option
+        window.unlockUser = async (userId) => {
+            playClickSfx();
+            try {
+                const snap = await getDocs(selectedCol);
+                const batch = writeBatch(db);
+                snap.docs.forEach((docSnap) => {
+                    const data = docSnap.data();
+                    if (data.giverId === userId) {
+                        batch.delete(docSnap.ref);
+                    }
+                });
+                batch.update(doc(db, "users", userId), {
+                    alreadyFound: false,
+                    hasChecked: false
+                });
+                await batch.commit();
+            } catch (e) {
+                alert("Error unlocking user: " + e.message);
+            }
+        };
 
         // Download Users List (Name + Password)
         downloadUsersBtn.addEventListener('click', () => {
@@ -1306,6 +1918,7 @@
                 return;
             }
 
+            playClickSfx();
             const lines = [
                 "SECRET SANTA - USERS & PASSWORDS",
                 currentEventDate ? `Event Date: ${currentEventDate}` : "Event Date: Not set",
@@ -1314,7 +1927,8 @@
 
             usersList.forEach((u, i) => {
                 const status = isUserAlreadyFound(u) ? "Already Found" : "Pending";
-                lines.push(`${i + 1}. Name: ${u.name} | Password: ${u.password || ""} | Status: ${status}`);
+                const hintPart = u.hint ? ` | Hint: ${u.hint}` : "";
+                lines.push(`${i + 1}. Name: ${u.name} | Password: ${u.password || ""} | Status: ${status}${hintPart}`);
             });
 
             const blob = new Blob([lines.join("\n")], { type: "text/plain;charset=utf-8" });
@@ -1329,6 +1943,7 @@
         });
 
         window.deleteMember = async (id) => {
+            playClickSfx();
             try {
                 await deleteDoc(doc(db, "users", id));
                 const resetPromises = usersList
@@ -1342,6 +1957,7 @@
         };
 
         resetMatchesBtn.addEventListener('click', async () => {
+            playClickSfx();
             if (confirm("Reset all selections? Everyone will be able to draw again.")) {
                 const resetPromises = usersList.map(u =>
                     updateDoc(doc(db, "users", u.id), { alreadyFound: false, hasChecked: false })
@@ -1352,23 +1968,45 @@
             }
         });
 
+        adminSearchInput.addEventListener('input', renderAdminList);
+
         function renderAdminList() {
             adminMemberList.innerHTML = '';
             if (usersList.length === 0) {
                 adminMemberList.innerHTML = '<p style="text-align:center; color:#888; font-size:12px; padding:10px;">No users added yet.</p>';
                 return;
             }
-            usersList.forEach(u => {
+
+            const filterVal = adminSearchInput.value.trim().toLowerCase();
+            const filtered = filterVal
+                ? usersList.filter(u => u.name.toLowerCase().includes(filterVal))
+                : usersList;
+
+            if (filtered.length === 0) {
+                adminMemberList.innerHTML = '<p style="text-align:center; color:#888; font-size:12px; padding:10px;">No matching members.</p>';
+                return;
+            }
+
+            filtered.forEach(u => {
                 const found = isUserAlreadyFound(u);
+                const encodedPass = encodeURIComponent(String(u.password || ""));
+                const encodedName = encodeURIComponent(String(u.name || ""));
                 const item = document.createElement('div');
                 item.className = 'admin-list-item';
                 item.innerHTML = `
-                    <div>
-                        <span>${u.name}</span>
-                        <span style="font-size:11px; color:#aaa; margin-left:6px;">(••••)</span>
-                        <span class="badge ${found ? '' : 'pending'}">${found ? 'Already Found' : 'Pending'}</span>
+                    <div class="admin-user-meta">
+                        <div>
+                            <span>${u.name}</span>
+                            <span style="font-size:11px; color:#aaa; margin-left:4px;">(••••)</span>
+                            <span class="badge ${found ? '' : 'pending'}">${found ? 'Already Found' : 'Pending'}</span>
+                        </div>
+                        ${u.hint ? `<span class="admin-user-sub">💡 ${u.hint}</span>` : ''}
                     </div>
-                    <button class="delete-btn" onclick="deleteMember('${u.id}')">✕</button>
+                    <div class="admin-row-actions">
+                        <button class="copy-pass-btn" onclick="copyUserPassword('${encodedPass}', decodeURIComponent('${encodedName}'))" title="Copy password">Copy Pass</button>
+                        ${found ? `<button class="unlock-btn" onclick="unlockUser('${u.id}')" title="Unlock / Reset this user">🔓</button>` : ''}
+                        <button class="delete-btn" onclick="deleteMember('${u.id}')" title="Delete user">✕</button>
+                    </div>
                 `;
                 adminMemberList.appendChild(item);
             });
